@@ -1,0 +1,74 @@
+# Fast training configuration - reduced scale for feasible training
+
+# Data configuration
+data:
+  dataset_path: "data/pems_bay"
+  sequence_length: 12
+  prediction_horizon: 12
+  train_ratio: 0.7
+  val_ratio: 0.15
+  test_ratio: 0.15
+  missing_value_threshold: 0.3
+  normalization_method: "standard"
+  graph_construction_method: "distance"
+  distance_threshold: 0.1
+  top_k_neighbors: 8
+  include_temporal_features: true
+  temporal_features: ["hour", "day_of_week", "month"]
+
+# Model configuration
+model:
+  hidden_dim: 32
+  num_layers: 2
+  num_heads: 4
+  dropout: 0.1
+  graph_conv_type: "gcn"
+  temporal_encoder_type: "gru"
+  activation: "relu"
+  use_residual: true
+  use_layer_norm: true
+  forecasting_head_dim: 16
+  anomaly_head_dim: 8
+  uncertainty_method: "conformal"
+  conformal_alpha: 0.1
+  ensemble_size: 3
+
+# Training configuration
+training:
+  batch_size: 64
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  num_epochs: 30
+  patience: 8
+  min_delta: 0.0001
+  optimizer: "adamw"
+  scheduler: "cosine"
+  warmup_epochs: 3
+  gradient_clip_norm: 1.0
+  loss_weights:
+    forecasting: 1.0
+    anomaly: 0.5
+    uncertainty: 0.3
+  anomaly_detection_threshold: 0.5
+  use_class_weights: true
+  seed: 42
+
+# Evaluation configuration
+evaluation:
+  metrics: ["mae", "mse", "mape", "rmse", "smape"]
+  anomaly_metrics: ["precision", "recall", "f1", "auc", "average_precision"]
+  uncertainty_metrics: ["coverage", "interval_width", "calibration_error"]
+  confidence_levels: [0.8, 0.9, 0.95]
+  early_detection_horizons: [5, 10, 15, 30]
+  visualization_samples: 50
+
+# Experiment configuration
+experiment:
+  experiment_name: "adaptive_traffic_forecasting"
+  run_name: null
+  tags: {}
+  log_every_n_steps: 10
+  save_checkpoint_every_n_epochs: 5
+  keep_n_checkpoints: 3
+  log_predictions: true
+  log_model: true

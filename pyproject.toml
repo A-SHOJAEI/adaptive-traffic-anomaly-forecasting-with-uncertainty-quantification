@@ -1,0 +1,214 @@
+[build-system]
+requires = ["setuptools>=45", "wheel", "setuptools_scm"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "adaptive-traffic-anomaly-forecasting-with-uncertainty-quantification"
+version = "0.1.0"
+description = "A production-grade system that combines spatio-temporal graph neural networks with conformal prediction for traffic flow forecasting and anomaly detection."
+authors = [
+    {name = "ML Research Team", email = "ml-research@example.com"},
+]
+license = {text = "MIT"}
+readme = "README.md"
+requires-python = ">=3.8"
+keywords = [
+    "traffic-forecasting",
+    "anomaly-detection",
+    "uncertainty-quantification",
+    "graph-neural-networks",
+    "time-series",
+    "conformal-prediction"
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Science/Research",
+    "License :: OSI Approved :: MIT License",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.8",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Scientific/Engineering :: Information Analysis",
+]
+dependencies = [
+    "torch>=2.0.0",
+    "torch-geometric>=2.4.0",
+    "pytorch-forecasting>=1.0.0",
+    "darts>=0.25.0",
+    "tslearn>=0.6.0",
+    "statsmodels>=0.14.0",
+    "numpy>=1.21.0",
+    "pandas>=1.5.0",
+    "scikit-learn>=1.3.0",
+    "scipy>=1.10.0",
+    "matplotlib>=3.6.0",
+    "seaborn>=0.12.0",
+    "mlflow>=2.5.0",
+    "pyyaml>=6.0",
+    "tqdm>=4.65.0",
+    "click>=8.1.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=7.4.0",
+    "pytest-cov>=4.1.0",
+    "pytest-mock>=3.11.0",
+    "black>=23.0.0",
+    "flake8>=6.0.0",
+    "isort>=5.12.0",
+    "mypy>=1.5.0",
+]
+notebooks = [
+    "jupyter>=1.0.0",
+    "ipykernel>=6.25.0",
+    "nbconvert>=7.7.0",
+    "plotly>=5.15.0",
+]
+all = [
+    "adaptive-traffic-anomaly-forecasting-with-uncertainty-quantification[dev,notebooks]"
+]
+
+[project.scripts]
+train-traffic-model = "adaptive_traffic_anomaly_forecasting_with_uncertainty_quantification.scripts.train:main"
+evaluate-traffic-model = "adaptive_traffic_anomaly_forecasting_with_uncertainty_quantification.scripts.evaluate:main"
+
+[project.urls]
+Homepage = "https://github.com/example/adaptive-traffic-anomaly-forecasting"
+Documentation = "https://adaptive-traffic-forecasting.readthedocs.io"
+Repository = "https://github.com/example/adaptive-traffic-anomaly-forecasting.git"
+Issues = "https://github.com/example/adaptive-traffic-anomaly-forecasting/issues"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]
+addopts = [
+    "--strict-markers",
+    "--strict-config",
+    "--verbose",
+    "--cov=adaptive_traffic_anomaly_forecasting_with_uncertainty_quantification",
+    "--cov-report=term-missing",
+    "--cov-report=html:htmlcov",
+    "--cov-report=xml",
+    "--cov-fail-under=70",
+]
+markers = [
+    "slow: marks tests as slow (deselect with '-m \"not slow\"')",
+    "integration: marks tests as integration tests",
+    "unit: marks tests as unit tests",
+]
+
+[tool.coverage.run]
+source = ["src"]
+omit = [
+    "*/tests/*",
+    "*/test_*.py",
+    "*/__pycache__/*",
+    "*/setup.py",
+]
+
+[tool.coverage.report]
+exclude_lines = [
+    "pragma: no cover",
+    "def __repr__",
+    "if self.debug:",
+    "if settings.DEBUG",
+    "raise AssertionError",
+    "raise NotImplementedError",
+    "if 0:",
+    "if __name__ == .__main__.:",
+    "class .*\\bProtocol\\):",
+    "@(abc\\.)?abstractmethod",
+]
+
+[tool.black]
+line-length = 88
+target-version = ["py38", "py39", "py310", "py311"]
+include = "\\.pyi?$"
+exclude = """
+/(
+    \\.eggs
+  | \\.git
+  | \\.hg
+  | \\.mypy_cache
+  | \\.tox
+  | \\.venv
+  | _build
+  | buck-out
+  | build
+  | dist
+)/
+"""
+
+[tool.isort]
+profile = "black"
+multi_line_output = 3
+line_length = 88
+known_first_party = ["adaptive_traffic_anomaly_forecasting_with_uncertainty_quantification"]
+known_third_party = [
+    "torch",
+    "numpy",
+    "pandas",
+    "sklearn",
+    "matplotlib",
+    "seaborn",
+    "mlflow",
+    "pytest",
+]
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+disallow_incomplete_defs = true
+check_untyped_defs = true
+disallow_untyped_decorators = true
+no_implicit_optional = true
+warn_redundant_casts = true
+warn_unused_ignores = true
+warn_no_return = true
+warn_unreachable = true
+strict_equality = true
+
+[[tool.mypy.overrides]]
+module = [
+    "torch.*",
+    "torch_geometric.*",
+    "pytorch_forecasting.*",
+    "darts.*",
+    "tslearn.*",
+    "statsmodels.*",
+    "sklearn.*",
+    "scipy.*",
+    "matplotlib.*",
+    "seaborn.*",
+    "mlflow.*",
+    "plotly.*",
+]
+ignore_missing_imports = true
+
+[tool.flake8]
+max-line-length = 88
+extend-ignore = ["E203", "W503", "E501"]
+exclude = [
+    ".git",
+    "__pycache__",
+    "build",
+    "dist",
+    "*.egg-info",
+    ".venv",
+    ".mypy_cache",
+    ".pytest_cache",
+]
