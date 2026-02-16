@@ -188,4 +188,4 @@ docker-compose*.yml
 # Configuration overrides
 configs/local.yaml
 configs/production.yaml
-configs/dev.yaml
+configs/dev.yaml*.pyc

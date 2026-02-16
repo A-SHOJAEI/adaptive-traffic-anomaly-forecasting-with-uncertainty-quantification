@@ -1,0 +1,77 @@
+# Ablation study configuration for adaptive traffic anomaly forecasting
+# This config disables multi-task learning to test the contribution of joint training
+
+# Data configuration
+data:
+  dataset_path: "data/pems_bay"
+  sequence_length: 12
+  prediction_horizon: 12
+  train_ratio: 0.7
+  val_ratio: 0.15
+  test_ratio: 0.15
+  missing_value_threshold: 0.3
+  normalization_method: "standard"
+  graph_construction_method: "distance"
+  distance_threshold: 0.1
+  top_k_neighbors: 10
+  include_temporal_features: true
+  temporal_features: ["hour", "day_of_week", "month"]
+
+# Model configuration - ABLATION: Using GRU instead of Transformer
+model:
+  hidden_dim: 64
+  num_layers: 3
+  num_heads: 8
+  dropout: 0.1
+  graph_conv_type: "gcn"
+  temporal_encoder_type: "gru"  # Changed from "transformer" to test contribution
+  activation: "relu"
+  use_residual: true
+  use_layer_norm: true
+  forecasting_head_dim: 32
+  anomaly_head_dim: 16
+  uncertainty_method: "conformal"
+  conformal_alpha: 0.1
+  ensemble_size: 5
+
+# Training configuration - ABLATION: Removing anomaly detection task
+training:
+  batch_size: 32
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  num_epochs: 200
+  patience: 20
+  min_delta: 0.0001
+  optimizer: "adamw"
+  scheduler: "cosine"
+  warmup_epochs: 10
+  gradient_clip_norm: 1.0
+  loss_weights:
+    forecasting: 1.0
+    anomaly: 0.0  # Changed from 0.5 to 0.0 to disable anomaly detection
+    uncertainty: 0.3
+  anomaly_detection_threshold: 0.5
+  use_class_weights: true
+  seed: 42
+
+# Evaluation configuration
+evaluation:
+  metrics: ["mae", "mse", "mape", "rmse", "smape"]
+  anomaly_metrics: ["precision", "recall", "f1", "auc", "average_precision"]
+  uncertainty_metrics: ["coverage", "interval_width", "calibration_error"]
+  confidence_levels: [0.8, 0.9, 0.95]
+  early_detection_horizons: [5, 10, 15, 30]
+  visualization_samples: 100
+
+# Experiment configuration
+experiment:
+  experiment_name: "ablation_no_multitask"
+  run_name: "gru_forecasting_only"
+  tags:
+    ablation: "no_anomaly_detection"
+    encoder: "gru"
+  log_every_n_steps: 50
+  save_checkpoint_every_n_epochs: 10
+  keep_n_checkpoints: 5
+  log_predictions: true
+  log_model: true
