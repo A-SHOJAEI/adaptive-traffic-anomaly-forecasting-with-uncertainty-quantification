@@ -175,7 +175,8 @@ evaluation.log
 *.npz
 
 # Experiment results
-results/
+results/*
+!results/results.json
 experiments/
 figures/
 plots/

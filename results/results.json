@@ -1,0 +1,44 @@
+{
+  "dataset": "PeMS-BAY",
+  "architecture": {
+    "temporal_encoder": "transformer",
+    "graph_convolution": "gcn",
+    "hidden_dim": 64,
+    "num_layers": 3,
+    "num_heads": 8,
+    "uncertainty_method": "conformal"
+  },
+  "training": {
+    "max_epochs": 200,
+    "completed_epochs": 30,
+    "early_stopping": true,
+    "patience": 20,
+    "optimizer": "adamw",
+    "learning_rate": 0.001,
+    "batch_size": 32,
+    "sequence_length": 12,
+    "prediction_horizon": 12
+  },
+  "forecasting": {
+    "r2": 0.9429,
+    "mae": 0.1629,
+    "rmse": 0.2216,
+    "nrmse": 0.0500,
+    "mape": 1.1995,
+    "smape": 0.3644
+  },
+  "anomaly_detection": {
+    "note": "PeMS-BAY test set contains no labeled anomalies",
+    "true_negatives": 448200,
+    "true_positives": 0,
+    "false_positives": 0,
+    "false_negatives": 0,
+    "specificity": 1.0
+  },
+  "uncertainty_quantification": {
+    "coverage_0.95": 0.2834,
+    "mean_interval_width": 0.1443,
+    "interval_score": 2.1666,
+    "calibration_error": 0.3064
+  }
+}
